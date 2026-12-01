@@ -299,10 +299,10 @@
     ],
     nodes: [
       { id: 'cfg', group: 'g-switch', x: 50, y: 192, w: 210, h: 130, c: 'amber', title: '项目根本机文件',
-        sub: ['不入库 · 各机各自声明', 'off 默认 · facts 工程', 'review 复盘'], tag: '开关', points: [
+        sub: ['不入库 · 各机各自声明', 'off 默认 · facts 工程', 'soul · SOUL 复盘'], tag: '开关', points: [
           '默认 <code>Memory: off</code>：<b>不读也不写</b>记忆库。',
           '声明 <code>Memory: facts</code> 才在开工时读取工程记忆。',
-          '声明 <code>Memory: review</code> 进入<b>复盘模式</b>：在工程记忆之上叠加按月复盘档，用来回看自己的状态变化。',
+          '声明 <code>Memory: soul</code> 进入 <b>SOUL 模式</b>：在工程记忆之上叠加按月复盘档，用来回看自己的状态变化。',
           '开关文件<b>不入库</b>，团队仓库不受影响；口头「关记忆」可单次覆盖。'] },
       { id: 'read', group: 'g-daily', x: 350, y: 160, w: 260, h: 140, c: 'indigo', title: '开工 · 按需读',
         sub: ['先读总索引', '再下钻 STATUS / wiki', '以代码和实测为准'], tag: '读', points: [
@@ -367,7 +367,7 @@
         '<b>默认关闭、按需加载</b>：项目声明后才读；先读 ≤80 行总索引，再按需下钻。',
         '<b>每页单一写入者</b>：日常只追加 inbox，主库只由夜间任务写，消灭多端并发冲突。',
         '<b>证据与溯源</b>：wiki 每条标「已核 / 未核」和出处，旧推测不会变成既定事实。',
-        '<b>两种模式</b>：<code>facts</code> 管工程知识；<code>review</code> 复盘模式再叠加按月复盘，看自己这一阵怎么变的。',
+        '<b>两种模式</b>：<code>facts</code> 管工程知识；<code>soul</code>（SOUL 模式）再叠加按月复盘，看自己这一阵怎么变的。',
         '<b>严格边界</b>：凭据加密隔离，永不进记忆正文；禁读目录和原始笔记库不自动扫描。'
       ]
     }
