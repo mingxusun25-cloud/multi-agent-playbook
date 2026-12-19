@@ -165,25 +165,6 @@ try {
     Assert-Test ($result.Code -eq 7 -and [regex]::Matches($result.Out, '\[REDACTED:TEST_KEY\]').Count -eq 2 -and -not $result.Err) 'run 应脱敏子进程的两路输出并透传退出码'
     Write-Output 'secret freshness ok'
 
-    # 记忆库的提交前钩子：用 Git for Windows 自带的 bash 跑
-    $memRepo = Join-Path $tmp 'memory'
-    Invoke-TestGit init -q -b main $memRepo
-    Invoke-TestGit -C $memRepo config core.hooksPath ((Join-Path $root 'memory-template\ops\hooks') -replace '\\', '/')
-    [System.IO.File]::WriteAllText((Join-Path $memRepo 'ok.md'), "普通笔记`n", $utf8)
-    Invoke-TestGit -C $memRepo add ok.md
-    Invoke-TestGit -C $memRepo commit -qm ok
-    $fakeKey = 'sk-' + ('a' * 24)
-    [System.IO.File]::WriteAllText((Join-Path $memRepo 'leak.md'), "key: $fakeKey`n", $utf8)
-    & git -C $memRepo add leak.md
-    $result = Invoke-TestProcess 'git.exe' @('-C', ('"{0}"' -f $memRepo), 'commit', '-qm', 'leak')
-    Assert-Test ($result.Code -ne 0 -and $result.Err.Contains('新增行像是明文密钥')) 'pre-commit 没拦住像密钥的新增行'
-    & git -C $memRepo reset -q
-    [void][System.IO.Directory]::CreateDirectory((Join-Path $memRepo 'secrets'))
-    [System.IO.File]::WriteAllText((Join-Path $memRepo 'secrets\keys.enc.env'), "PLAIN=1`n", $utf8)
-    & git -C $memRepo add -f secrets/keys.enc.env
-    $result = Invoke-TestProcess 'git.exe' @('-C', ('"{0}"' -f $memRepo), 'commit', '-qm', 'plain')
-    Assert-Test ($result.Code -ne 0 -and $result.Err.Contains('没有 sops 加密元数据')) 'pre-commit 没拦住未加密的 secrets 文件'
-    Write-Output 'memory pre-commit ok'
     Write-Output 'win tests ok'
 } finally {
     foreach ($name in $envNames) { [Environment]::SetEnvironmentVariable($name, $saved[$name]) }

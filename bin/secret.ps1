@@ -10,11 +10,11 @@ $OutputEncoding = $utf8
 #   secret set <名字>                          在你自己的终端里隐藏输入，加密写回并提交（Agent 不能代跑）
 #   secret list                                只列名字
 #   secret verify <私钥文件>                   只用这一把私钥解一次
-# 生成钥匙：age-keygen -o <文件>（一定带 -o，否则私钥会打到屏幕上）。加第二把钥匙（如离线恢复钥匙）见 memory-template/secrets/README.md。
+# 生成钥匙：age-keygen -o <文件>（一定带 -o，否则私钥会打到屏幕上）。
 
 function Stop-Secret([string]$Message) { [Console]::Error.WriteLine("secret: $Message"); exit 2 }
 
-$file = if ($env:AGENT_SECRETS_FILE) { $env:AGENT_SECRETS_FILE } else { Join-Path $env:USERPROFILE 'agent-memory\secrets\keys.enc.env' }
+$file = if ($env:AGENT_SECRETS_FILE) { $env:AGENT_SECRETS_FILE } else { Join-Path $env:USERPROFILE 'agent-secrets\secrets\keys.enc.env' }
 $repo = Split-Path -Parent (Split-Path -Parent $file)
 $nameRe = '^[A-Z][A-Z0-9_]*$'
 

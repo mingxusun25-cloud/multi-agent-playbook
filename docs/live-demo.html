@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>多模型协作与工程记忆架构 · 现场演示</title>
+<title>多模型与跨设备协作架构 · 现场演示</title>
 <style>
   :root {
     --bg: #eef1f6;
@@ -109,10 +109,9 @@
 </head>
 <body>
 <header>
-  <h1>多模型协作与工程记忆架构<small>个人多设备（Mac + Win + 云端 + iPhone）· 现场讲解版</small></h1>
+  <h1>多模型与跨设备协作架构<small>个人多设备（Mac + Win + 云端 + iPhone）· 现场讲解版</small></h1>
   <nav class="tabs" role="tablist">
     <button data-view="v1" class="on" role="tab"><kbd>1</kbd>多模型与跨设备协作架构</button>
-    <button data-view="v2" role="tab"><kbd>2</kbd>工程记忆架构</button>
   </nav>
 </header>
 
@@ -125,7 +124,7 @@
   <span class="lg"><svg width="44" height="10"><line x1="2" y1="5" x2="34" y2="5" stroke="#1e293b" stroke-width="2.8"/><path d="M34 1 L42 5 L34 9 Z" fill="#1e293b"/></svg>主流程 / 强制经过</span>
   <span class="lg"><svg width="44" height="10"><line x1="2" y1="5" x2="34" y2="5" stroke="#475569" stroke-width="1.8"/><path d="M34 1.5 L41 5 L34 8.5 Z" fill="#475569"/></svg>派活 / 写入</span>
   <span class="lg"><svg width="44" height="10"><line x1="2" y1="5" x2="34" y2="5" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M34 1.5 L41 5 L34 8.5 Z" fill="#64748b"/></svg>回执 / 按需读取 / 注入</span>
-  <span class="keys"><kbd>1</kbd> <kbd>2</kbd> 切换视图 · 点节点高亮关联 · <kbd>←</kbd> <kbd>→</kbd> 逐个讲解 · <kbd>Esc</kbd> 复位</span>
+  <span class="keys">点节点高亮关联 · <kbd>←</kbd> <kbd>→</kbd> 逐个讲解 · <kbd>Esc</kbd> 复位</span>
 </footer>
 
 <script>
@@ -200,12 +199,11 @@
           '<b>--win-gui</b> 通过 SSH 隧道调用常驻 Win 交互桌面的 win-gui MCP（供模型调用的桌面工具）。排队锁让 Win 桌面一次只执行一个任务，Mac 前台可继续使用。',
           '两种桌面档默认使用<b>专门的电脑操作模型</b>。依赖安装、提交推送与发布由主控把关。'] },
       { id: 'skills', x: 1105, y: 350, w: 235, h: 120, c: 'emerald', title: '按需 Skills',
-        sub: ['全局规则精简约 77%', '派活交接 · Win 实机验收', 'Chrome 与客服 · 记忆同步'], tag: '按任务加载的操作指南', points: [
-          '全局规则精简约 <b>77%</b>，具体操作拆成四份按需加载的指南。',
+        sub: ['全局规则精简约 77%', '派活交接 · Win 实机验收', 'Chrome 与客服'], tag: '按任务加载的操作指南', points: [
+          '全局规则精简约 <b>77%</b>，具体操作拆成按需加载的指南。',
           '<b>multi-agent-dispatch</b>：选择派活档位、组织独立审查和主控交接。',
           '<b>win-verification</b>：Win 实机验收，用 win-run 跑命令和看串口、用 win-gui 操作桌面、用 board-snap 拍开发板。',
-          '<b>mac-browser-and-support</b>：通过 Codex 调试通道复用 Chrome 登录态，办理和跟进官方客服工单。',
-          '<b>memory-and-sync-setup</b>：设置项目记忆开关，决定跨机资料放在哪条同步轨。'] },
+          '<b>mac-browser-and-support</b>：通过 Codex 调试通道复用 Chrome 登录态，办理和跟进官方客服工单。'] },
       { id: 'hooks', x: 180, y: 517, w: 440, h: 126, c: 'rose', title: '机械护栏（钩子）',
         sub: ['bg-guard 拦裸后台 · secret-guard 拦泄密', 'pre-push 拦未审核推组织仓与私货'], tag: '硬拦截', points: [
           '<b>能写成检查的，绝不只写进提示词</b>。',
@@ -268,107 +266,13 @@
       { from: 'relay', to: 'light', both: true, pts: [[850,793],[850,837]], label: '三端同步', lx: 858, ly: 818, anchor: 'start' }
     ],
     overview: {
-      kicker: '视图 1 / 2', title: '多模型与跨设备协作架构',
+      kicker: '视图 1 / 1', title: '多模型与跨设备协作架构',
       lead: 'Mac 上的双主控调度多模型协作，由 Win 实测产品、iPhone 拍摄开发板、云端服务器中转资料。',
       points: [
         '<b>双主控与五档执行</b>：Claude 与 Gemini 靠短交接单接棒，Codex 承接写代码、审查、调研和两端桌面操作，Grok 复核高风险方案。',
-        '<b>规则按需加载</b>：全局规则精简约 77%，四份 Skills 涵盖派活交接、Win 验收、Chrome 与工单、记忆与同步。',
+        '<b>规则按需加载</b>：全局规则精简约 77%，Skills 涵盖派活交接、Win 验收、Chrome 与工单。',
         '<b>跨机验收</b>：通过 win-run、win-gui 和 iPhone 相机取证，在 Mac 复用 Chrome 登录态。',
         '<b>三条同步轨</b>：代码走 Git，轻资料三端同步并每晚备份 Google Drive，大文件两机内网直连。'
-      ]
-    }
-  };
-
-  /* ================= 视图 2：工程记忆 ================= */
-  var V2 = {
-    id: 'v2', name: '工程记忆架构', w: 1400, h: 860,
-    lanes: [],
-    groups: [
-      { id: 'g-switch', x: 30, y: 150, w: 250, h: 200, c: 'amber', title: '① 按项目开关', label: '① 按项目开关', lpos: 'top',
-        tag: '默认关闭', points: ['未声明记忆模式的项目<b>一律不读</b>，避免无关背景干扰。'] },
-      { id: 'g-daily', x: 330, y: 110, w: 300, h: 560, c: 'indigo', title: '② 日常会话', label: '② 日常会话 · 多 Agent', lpos: 'top',
-        tag: 'Mac / Win 多 Agent', points: ['日常会话<b>只读主库、只写暂存</b>，从结构上消灭并发写冲突。'] },
-      { id: 'g-store', x: 690, y: 80, w: 680, h: 250, c: 'emerald', title: '⑤ agent-memory 主库', label: '⑤ 主库 agent-memory（日常只读）', lpos: 'top',
-        tag: '只读', points: ['主库经 Git 多端同步；日常 Agent 只读，<b>唯一写入者是夜间任务</b>。'] },
-      { id: 'g-stage', x: 690, y: 410, w: 330, h: 300, c: 'orange', title: '③ 暂存层', label: '③ 暂存层（日常可写）', lpos: 'top',
-        tag: '可写缓冲区', points: ['所有日常写入都先落到暂存层，等夜间统一消化。'] },
-      { id: 'g-night', x: 1070, y: 410, w: 300, h: 300, c: 'violet', title: '④ 夜间整理', label: '④ 夜间整理（唯一写入者）', lpos: 'bottom',
-        tag: '定时任务', points: ['每晚定时运行，是主库的<b>唯一写入者</b>。'] },
-      { id: 'g-secret', x: 330, y: 740, w: 1040, h: 100, c: 'rose', title: '⑥ 凭据隔离', label: '⑥ 凭据隔离', lpos: 'left',
-        tag: '不进记忆正文', points: ['凭据和记忆完全分开存放，记忆正文里<b>永远没有明文凭据</b>。'] }
-    ],
-    nodes: [
-      { id: 'cfg', group: 'g-switch', x: 50, y: 192, w: 210, h: 130, c: 'amber', title: '项目根本机文件',
-        sub: ['不入库 · 各机各自声明', 'off 默认 · facts 工程', 'soul · SOUL 复盘'], tag: '开关', points: [
-          '默认 <code>Memory: off</code>：<b>不读也不写</b>记忆库。',
-          '声明 <code>Memory: facts</code> 才在开工时读取工程记忆。',
-          '声明 <code>Memory: soul</code> 进入 <b>SOUL 模式</b>：在工程记忆之上叠加按月复盘档，用来回看自己的状态变化。',
-          '开关文件<b>不入库</b>，团队仓库不受影响；口头「关记忆」可单次覆盖。'] },
-      { id: 'read', group: 'g-daily', x: 350, y: 160, w: 260, h: 140, c: 'indigo', title: '开工 · 按需读',
-        sub: ['先读总索引', '再下钻 STATUS / wiki', '以代码和实测为准'], tag: '读', points: [
-          '先只读 ≤80 行的<b>总索引</b>，极省上下文。',
-          '需要时再下钻某个项目的 STATUS 或 wiki 词条。',
-          '记忆和代码对不上时，<b>以代码和实测为准</b>。'] },
-      { id: 'write', group: 'g-daily', x: 350, y: 470, w: 260, h: 150, c: 'indigo', title: '收工 · 只追加',
-        sub: ['已核实结论写入 inbox', '不直接改主库与 wiki', 'worker 只在回执附候选'], tag: '写', points: [
-          '收工只把<b>已核实结论、踩坑、wiki 纠错</b>追加到 inbox。',
-          '<b>绝不直接改</b>总索引、项目状态和 wiki。',
-          '派出去的 worker 不写记忆，只在回执里附候选，由主控决定。'] },
-      { id: 'inbox', group: 'g-stage', x: 710, y: 455, w: 290, h: 115, c: 'orange', title: 'inbox/',
-        sub: ['日期-设备.md · 各写各的文件', '结论 · 踩坑 · 纠错候选'], tag: '暂存', points: [
-          '按<b>日期 + 设备</b>分文件，每端只写自己的文件 → 多端同步不冲突。',
-          '只追加，不改写。'] },
-      { id: 'handoff', group: 'g-stage', x: 710, y: 590, w: 290, h: 100, c: 'orange', title: 'HANDOFF.md',
-        sub: ['跨设备任务交接'], tag: '交接', points: [
-          '每个项目一份，记录跨设备进行中的任务。',
-          '换一台机器开工先读它，接上上一端的进度。'] },
-      { id: 'night', group: 'g-night', x: 1090, y: 450, w: 260, h: 210, c: 'violet', title: '夜间蒸馏任务',
-        sub: ['采集各端会话 + 工作日志', '+ inbox 暂存', '去重账本防重复合并', '核对后写入主库 · 月度复盘'], tag: '唯一写入者', points: [
-          '每晚定时采集各端会话、工作日志和 inbox。',
-          '私人日记只提炼成<b>月度复盘</b>：变化、依据、下次可问的问题，每条带出处，不搬原文。',
-          '用<b>去重账本</b>记录已消化的内容，防止同一条反复合并。',
-          '<b>每页单一写入者</b>：主库只有它在写，彻底消灭并发冲突和垃圾堆积。'] },
-      { id: 'index', group: 'g-store', x: 710, y: 125, w: 200, h: 175, c: 'emerald', title: 'MEMORY.md',
-        sub: ['总索引 ≤ 80 行', '活跃项目', 'wiki 导航', '近 7 天变化'], tag: '总索引', points: [
-          '<b>严格 ≤ 80 行</b>，开工必读，成本固定。',
-          '内容只有导航：活跃项目、wiki 目录、近 7 天变化。'] },
-      { id: 'status', group: 'g-store', x: 930, y: 125, w: 200, h: 175, c: 'emerald', title: 'STATUS.md',
-        sub: ['每个项目一份', '最新进展', '评审待办'], tag: '项目状态', points: [
-          '每个活跃项目一份，记录最新进展和待评审事项。',
-          '只在做这个项目时按需读取。'] },
-      { id: 'wiki', group: 'g-store', x: 1150, y: 125, w: 200, h: 175, c: 'emerald', title: 'wiki 知识库',
-        sub: ['长期工程知识', '标「已核 / 未核」', '附出处'], tag: '长期知识', points: [
-          '每条结论标注<b>「已核 / 未核」</b>。',
-          '附原始出处：提交号、日志或会话 ID。',
-          '避免旧推测被后来的会话当成既定事实。'] },
-      { id: 'enc', group: 'g-secret', x: 640, y: 754, w: 600, h: 72, c: 'rose', title: '加密凭据（sops + age）',
-        sub: ['只经 secret run 按名注入 · 输出自动 [REDACTED] · 不进记忆正文'], tag: '凭据', points: [
-          '凭据加密存放，<b>只通过 secret run 按名字注入</b>到单条命令。',
-          '命令输出里出现的原文自动替换成 [REDACTED]。',
-          'Agent 不直接解密、不打印环境变量；缺凭据时由人在自己终端补。'] }
-    ],
-    edges: [
-      { from: 'cfg', to: 'read', kind: 'bold', pts: [[260,230],[350,230]], label: 'facts 才读', lx: 305, ly: 220 },
-      { from: 'index', to: 'read', kind: 'bold', pts: [[710,200],[610,200]], label: '先读索引', lx: 660, ly: 190 },
-      { from: 'status', to: 'read', kind: 'dashed', pts: [[1030,125],[1030,50],[585,50],[585,160]] },
-      { from: 'wiki', to: 'read', kind: 'dashed', pts: [[1250,125],[1250,30],[565,30],[565,160]], label: '按需下钻 STATUS / wiki', lx: 800, ly: 22 },
-      { from: 'write', to: 'inbox', kind: 'bold', pts: [[610,512],[710,512]], label: '只追加', lx: 660, ly: 502 },
-      { from: 'write', to: 'handoff', pts: [[610,590],[660,590],[660,640],[710,640]] },
-      { from: 'inbox', to: 'night', kind: 'bold', pts: [[1000,512],[1090,512]], label: '每晚汇总', lx: 1045, ly: 502 },
-      { from: 'night', to: 'index', pts: [[1120,450],[1120,380],[810,380],[810,300]] },
-      { from: 'night', to: 'status', pts: [[1175,450],[1175,360],[1030,360],[1030,300]] },
-      { from: 'night', to: 'wiki', kind: 'bold', pts: [[1250,450],[1250,300]], label: '去重 · 核对 · 写入', lx: 1258, ly: 382, anchor: 'start' },
-      { from: 'enc', to: 'g-daily', kind: 'dashed', pts: [[640,790],[480,790],[480,670]], label: '注入 · 输出脱敏', lx: 488, ly: 712, anchor: 'start' }
-    ],
-    overview: {
-      kicker: '视图 2 / 2', title: '工程记忆架构',
-      lead: '读写分离的轻量 Git 仓库做跨会话记忆：日常只读主库、只写暂存，夜间统一蒸馏。',
-      points: [
-        '<b>默认关闭、按需加载</b>：项目声明后才读；先读 ≤80 行总索引，再按需下钻。',
-        '<b>每页单一写入者</b>：日常只追加 inbox，主库只由夜间任务写，消灭多端并发冲突。',
-        '<b>证据与溯源</b>：wiki 每条标「已核 / 未核」和出处，旧推测不会变成既定事实。',
-        '<b>两种模式</b>：<code>facts</code> 管工程知识；<code>soul</code>（SOUL 模式）再叠加按月复盘，看自己这一阵怎么变的。',
-        '<b>严格边界</b>：凭据加密隔离，永不进记忆正文；禁读目录和原始笔记库不自动扫描。'
       ]
     }
   };
@@ -486,7 +390,7 @@
   }
 
   /* ================= 交互 ================= */
-  var VIEWS = { v1: V1, v2: V2 };
+  var VIEWS = { v1: V1 };
   var cur = V1, selected = null;
   var stage = document.getElementById('stage');
   var panel = document.getElementById('panel');
@@ -611,7 +515,6 @@
   }
 
   stage.appendChild(render(V1));
-  stage.appendChild(render(V2));
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
     b.addEventListener('click', function () { show(b.getAttribute('data-view')); });
   });
@@ -619,7 +522,6 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var a = document.activeElement;
     if (e.key === '1') show('v1');
-    else if (e.key === '2') show('v2');
     else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
     else if (e.key === 'Escape') select(null);

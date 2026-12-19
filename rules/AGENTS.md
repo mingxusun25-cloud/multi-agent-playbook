@@ -42,17 +42,8 @@
 ## 规则文件
 - 公共规则只写在这一份，Claude、Codex、Gemini 都读。只针对某一家的写在它自己的文件：Claude 写 `CLAUDE.md`，Gemini（Antigravity）写 `GEMINI.md`。意思变了，相关的几份一起改。
 - 这几份规则和派活脚本的源文件都在 `<agent-kit 目录>`，各工具目录里的是 `install.ps1` 同步的副本；改规则改仓库里的，再跑一次 `install.ps1`。
-- 规则只写做什么、不做什么，不写出过的事、日期和原因；背景写进记忆库。
+- 规则只写做什么、不做什么，不写出过的事、日期和原因。
 - 项目指令文件写 `AGENTS.md`，不要写只有 Claude 读得到的 `CLAUDE.md`；如需兼容 Claude Code，项目的 `CLAUDE.md` 里只放一行 `@AGENTS.md`。
-
-## 记忆开关（记忆库：`<agent-memory 目录>`）
-- **默认关闭**：新项目或未显式声明记忆模式的项目，默认不读取记忆库。
-- **按项目开关**：仅当当前项目的 `AGENTS.md`、或本机不入库的 `AGENTS.local.md` 声明了 `Memory:` 模式，或我口头要求时才读取（团队仓库的开关写在本机文件里，不改团队的 `AGENTS.md`）：
-  - 本机开关只写 `AGENTS.local.md` 一份；同目录放不入库的 `CLAUDE.local.md`（一行 `@AGENTS.local.md`）和 `GEMINI.md`（一行 `@[本机记忆开关](AGENTS.local.md)`），让 Claude、Gemini 自动加载；三个文件都写进 `.git/info/exclude`。Codex 不自动加载，开工自己看一眼项目根的 `AGENTS.local.md`。
-  - `Memory: off`（或未声明）：当前会话不读也不写记忆库；不影响夜间整理采集该项目的会话。
-  - `Memory: facts`：只读记忆库的 `MEMORY.md`，再按需查 `10_active/`、`20_wiki/`。
-- **收工写入**：仅在当前项目为 `Memory: facts` 且本轮有可复用的已核实结论、踩坑经验或 wiki 纠正时，由主控在收工前按记忆库 `inbox/README.md` 追加到 `inbox/`；派活 worker 和只读顾问只在回执里附候选。
-- **单次口头覆盖**：对话中口头指定“关记忆”或“查一下记忆”时，当次优先按口头指令执行。
 
 ## 临时文件
 - 不往用户目录根、盘符根目录（`C:\`、`D:\`）或无关项目里散落临时脚本、导出 JSON、日志和杂项目录：一次性临时文件放 `%TEMP%` 或会话的 scratch 目录；需要留存的非代码产物放 `<资料目录>`，不放进代码仓库根目录。
